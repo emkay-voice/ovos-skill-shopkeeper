@@ -76,6 +76,7 @@ A mistake in the files is told when the shop opens, with the name of what is mis
 - `.said` is what people say besides the name, with `|` between.
 - `.short` is used in questions, where "cheese, chicken or veggie?" is enough.
 - `either.a+b` is a word that can mean more than one thing. It makes the shopkeeper ask, and show both.
+- `ask.either.a+b` is the question for a wide wish, such as "something to drink". Without it the shopkeeper says "Do you mean … or …?".
 - `split` cuts compounds: with `menu`, "cheeseburgermenu" is heard as "cheeseburger menu".
 - The sentences every shop shares are in `locale/<language>/words.json`.
 

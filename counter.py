@@ -145,8 +145,7 @@ class Counter:
 
     def _ingredient(self, line, thing, how):
         if line.get("item"):
-            data = self.shop.items[line["item"]]
-            known = data.get("without", []) + (list(data.get("extras", {})) if how == "extra" else [])
+            known = self.shop.items[line["item"]].get("without", []) if how == "without" else self.shop.ingredients(line["item"])
             if thing not in known:
                 self.refused.append(thing)
                 return
@@ -332,7 +331,7 @@ class Counter:
 
     def _order(self, text, reply, corrects=False):
         words = self.words
-        said = self.understanding.read(text)
+        said = self.understanding.read(text, (self.state["asked"] or {}).get("choice"))
         remove = says(text, phrases(words["remove"]))
         instead = corrects or says(text, phrases(words["instead"]))
         change = says(text, phrases(words["change"]))
@@ -396,6 +395,8 @@ class Counter:
             return self._adjust(said)
         if not self.lines:
             return False
+        if said.unknown and not said.lines:         # something wasn't heard: better ask than remove the wrong thing
+            return False
         wanted = said.lines or [{"ids": None, "counted": False, "n": 1, "opts": {}}]
         for w in wanted:
             fits = [line for line in reversed(self.lines) if w["ids"] is None or line["item"] in w["ids"]
@@ -404,6 +405,12 @@ class Counter:
             if w["ids"] is None:
                 fits = exact = [self._focused()]
             if not (exact or fits):
+                # "drop the ketchup" can be the one on the burger
+                burger = next((x for x in reversed(self.lines) if x["item"] and len(w["ids"]) == 1
+                               and w["ids"][0] in self.shop.ingredients(x["item"])), None)
+                if burger:
+                    self._ingredient(burger, w["ids"][0], "without")
+                    self._changed(burger)
                 continue
             line = (exact or fits)[0]
             if w["counted"] and w["n"] < line["n"]:
@@ -412,7 +419,7 @@ class Counter:
             else:
                 self.lines.remove(line)
                 self.removed.append(line)
-        if not self.removed:
+        if not self.removed and not self.changed:
             self.refused.append(None)
         self.state["focus"] = self.lines[-1]["id"] if self.lines else None
         return True
@@ -452,9 +459,7 @@ class Counter:
                 hit = True
         for how in ("extra", "without"):
             for thing in getattr(said, how):
-                line = next((x for x in order if x["item"] and thing in
-                             self.shop.items[x["item"]].get("without", [])
-                             + list(self.shop.items[x["item"]].get("extras", {}))), None)
+                line = next((x for x in order if x["item"] and thing in self.shop.ingredients(x["item"])), None)
                 if line:
                     self._ingredient(line, thing, how)
                     self._changed(line)
@@ -545,6 +550,10 @@ class Counter:
             options = line["which"]
             picked = [i for w in said.lines for i in w["ids"] if i in options]
             if said.lines and not picked:
+                if self._group(options) and len(said.lines) == 1:   # "something to drink" - "a coffee"
+                    self.lines.remove(line)
+                    self.added.append(self._add(said.lines[0]))
+                    return True
                 return False
             if not picked:
                 one = self._pick(text, options, said)
@@ -562,6 +571,7 @@ class Counter:
                 if said.lines[0]["counted"]:
                     line["n"] = said.lines[0]["n"]
             if len(picked) > 1 and len(said.lines) == len(picked):      # "one of each": each on its own line
+                line["n"] = said.lines[0]["n"]
                 for w in said.lines[1:]:
                     self.changed_by_answer(self._add(w))
                 picked = picked[:1]
@@ -572,6 +582,10 @@ class Counter:
             self.changed_by_answer(line)
             return True
         return self._answer_choice(text, said, line, asked["choice"])
+
+    def _group(self, options):
+        """The shop's own question for a wide wish: "something to drink" -> "What would you like to drink"."""
+        return self.shop.text("ask.either." + "+".join(options))
 
     def _answer_choice(self, text, said, line, choice):
         every = self.shop.choices(line["item"])[choice]
@@ -683,7 +697,9 @@ class Counter:
                 line.pop("maybe")
             if line["which"]:
                 asked = {"kind": "which", "line": line["id"]}
-                text = self.say("which", options=self.listing([self.shop.short(i) for i in line["which"]], "list_or"))
+                names = self.listing([self.shop.short(i) for i in line["which"]], "list_or")
+                group = self._group(line["which"])
+                text = group.replace("{options}", names) if group else self.say("which", options=names)
                 reply.options = [{"value": f"{line['id']}:which:{i}", "label": self.shop.name(i), "item": i, "opts": {}}
                                  for i in line["which"]]
             elif self._missing(line):

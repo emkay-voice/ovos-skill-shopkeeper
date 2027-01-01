@@ -13,6 +13,9 @@
     "sausage": {"price": 35, "picture": "sausage-plate", "choices": {"kind": {"red": 0, "grilled": 3}},
       "without": ["bread", "mustard", "ketchup"]},
     "fries": {"price": 25, "picture": "fries", "choices": {"size": {"small": 0, "large": 10}}, "without": ["salt"]},
+    "ketchup": {"price": 5, "picture": "dip-ketchup"},
+    "mayo": {"price": 5, "picture": "dip-mayo"},
+    "remoulade": {"price": 5, "picture": "dip-remoulade"},
     "chocolate_milk": {"price": 18, "picture": "chocolate-milk"},
     "cola": {"price": 20, "picture": "cola"},
     "water": {"price": 15, "picture": "water"}

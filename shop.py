@@ -93,6 +93,10 @@ class Shop:
     def choices(self, item):
         return self.items[item].get("choices", {})
 
+    def ingredients(self, item):
+        """What can be left out of an item or added to it."""
+        return self.items[item].get("without", []) + list(self.items[item].get("extras", {}))
+
     def names(self):
         """Everything that can be said: (kind, value, [names])."""
         for item in self.items:

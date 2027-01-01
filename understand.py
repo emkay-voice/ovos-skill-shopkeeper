@@ -51,6 +51,7 @@ class Meaning:
         self.extra = []
         self.without = []
         self.num = None      # a number said without an item
+        self.unknown = []    # words that are neither on the menu nor small talk
         self.missed = []     # asked for, but not on the menu
 
     @property
@@ -71,7 +72,7 @@ class Understanding:
             for word in said.split("/"):
                 self.numbers[word.strip()] = n
         self.signs = {}
-        for sign in ("and", "with", "without", "extra", "times"):
+        for sign in ("and", "with", "without", "extra", "times", "for"):
             for p in phrases(words[sign]):
                 self.signs[p.replace(" ", "")] = sign
         self.filler = set(phrases(words["filler"]))
@@ -93,8 +94,12 @@ class Understanding:
             return self.lexicon[key]
         for suffix in self.suffixes:
             stem = key[:-len(suffix)]
-            if key.endswith(suffix) and len(stem) >= 3 and stem in self.lexicon:
+            if not key.endswith(suffix) or len(stem) < 3:
+                continue
+            if stem in self.lexicon:
                 return self.lexicon[stem]
+            if stem[-1] == stem[-2] and stem[:-1] in self.lexicon:       # "ketchuppen"
+                return self.lexicon[stem[:-1]]
         return None
 
     def _alike(self, word):
@@ -144,8 +149,8 @@ class Understanding:
 
     # -- marks to lines ------------------------------------------------------------
 
-    def read(self, text):
-        """The meaning of a normalised sentence."""
+    def read(self, text, asked=None):
+        """The meaning of a normalised sentence; `asked` is the choice just asked about."""
         said = Meaning()
         num, times, opts, unknown = None, None, [], []
         mode, apart = None, False         # with/without/extra; an "and" since the last item
@@ -162,22 +167,32 @@ class Understanding:
                 if not_on_menu():
                     num = None
                 unknown, apart = [], True
+                mode = None if mode == "for" else mode
             elif kind == "num":
                 not_on_menu()
                 unknown, mode = [], None
                 num = value
             elif kind == "times":
                 times, num = num, None
-            elif kind in ("with", "without", "extra"):
+            elif kind in ("with", "without", "extra", "for"):
                 mode = kind
             elif kind == "unknown":
                 unknown.append(value)
+                said.unknown.append(value)
             else:
                 items = [v for k, v in value if k == "item"]
                 options = [v for k, v in value if k == "option"]
                 ingredients = [v for k, v in value if k == "ingredient"]
+                answer = [o for o in options if o[0] == asked]
+                if answer and num is None:             # "ketchup" answers "which dressing?", it isn't a dip
+                    opts.append(answer)
+                    continue
+                if mode == "for" and last and num is None and items:      # "a dip for the fries": no more fries
+                    mode = None
+                    continue
+                accepts = ingredients and last and not apart and num is None and self._accepts(last, ingredients[0])
                 chosen = options and mode != "without" and last and not apart and self._takes(last, options)
-                if ingredients and not chosen and (mode in ("without", "extra") or not items):
+                if ingredients and not chosen and (mode == "without" or accepts or not items):
                     target = last or {"extra": said.extra, "without": said.without}
                     target["without" if mode == "without" else "extra"].append(ingredients[0])
                     unknown = []
@@ -217,6 +232,10 @@ class Understanding:
         for line in said.lines:
             line["n"] = max(1, min(line["n"], 99))
         return said
+
+    def _accepts(self, line, thing):
+        """Can it be had with or without this? Ketchup on a burger can, ketchup on fries is a dip."""
+        return any(thing in self.shop.ingredients(i) for i in line["ids"])
 
     def _takes(self, line, options):
         return any(choice in self.shop.choices(i) and choice not in line["opts"]

@@ -123,6 +123,58 @@ def test_an_answer_and_one_more_thing(counter):
     assert order(c) == "1 cola small, 2 nuggets 9"
 
 
+@pytest.mark.parametrize("lang, shop, wish, asks, count", [
+    ("da-DK", "burger-bar", "noget at drikke til", "du drikke", 4), ("da-DK", "burger-bar", "ja, noget at drikke tak", "du drikke", 4),
+    ("da-DK", "burger-bar", "jeg skal også have noget at drikke til maden", "du drikke", 4),
+    ("da-DK", "burger-bar", "noget dyp", "Hvilken dip", 4), ("da-DK", "burger-bar", "noget dyppelse", "Hvilken dip", 4),
+    ("da-DK", "burger-bar", "noget dip til pommes fritterne", "Hvilken dip", 4), ("da-DK", "burger-bar", "og noget at dyppe i", "Hvilken dip", 4),
+    ("da-DK", "burger-bar", "noget sødt", "dessert", 2), ("da-DK", "hotdog-stand", "noget at drikke til", "du drikke", 3),
+    ("da-DK", "hotdog-stand", "en dip", "Hvilken dip", 3), ("en-US", "burger-bar", "something to drink", "to drink", 4),
+    ("en-US", "burger-bar", "yes, a drink with that", "to drink", 4), ("en-US", "burger-bar", "some dip for the fries", "Which dip", 4),
+    ("en-US", "burger-bar", "a dessert", "dessert", 2), ("en-US", "hotdog-stand", "something to drink please", "to drink", 3),
+])
+def test_wide_wishes(counter, lang, shop, wish, asks, count):
+    """Said after "anything else?", when fries are already ordered."""
+    c = counter(lang, shop)
+    talk(c, "store pommes frites" if lang == "da-DK" else "large fries")
+    reply = talk(c, wish)
+    assert asks in reply.text and len(reply.options) == count
+    assert len(c.lines) == 2                      # the fries, and what is being asked about
+    talk(c, "den første" if lang == "da-DK" else "the first one")
+    assert c.lines[1]["item"]
+
+
+def test_a_wish_can_end_elsewhere(counter):
+    c = counter()
+    talk(c, "noget at drikke", "en kaffe")
+    assert order(c) == "1 coffee"
+
+
+def test_ketchup_on_the_side_and_on_the_burger(counter):
+    c = counter()
+    talk(c, "små pommes frites med ketchup")
+    assert order(c) == "1 fries small, 1 ketchup"
+    c = counter()
+    talk(c, "en hamburger med ekstra ketchup", "drop ketchuppen")
+    assert order(c) == "1 hamburger -ketchup"
+    c = counter()
+    talk(c, "to dip", "ketchup og mayo")
+    assert order(c) == "1 ketchup, 1 mayo"
+    c = counter(shop="hotdog-stand")
+    talk(c, "en fransk hotdog", "ketchup", "en hotdog med det hele og remoulade", "remoulade til pommes fritterne")
+    assert order(c).startswith("1 french_hot_dog ketchup_dressing, 1 hot_dog everything")
+
+
+def test_an_unknown_word_never_removes_anything(counter):
+    c = counter()
+    talk(c, "en vand", "drop blomsterne")
+    assert order(c) == "1 water"
+
+
+def test_something_to_eat_shows_the_menu(counter):
+    assert talk(counter(), "noget at spise").show == "menu"
+
+
 def test_not_on_the_menu(counter):
     c = counter()
     reply = talk(c, "en pizza og en kaffe")

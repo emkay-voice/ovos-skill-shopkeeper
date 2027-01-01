@@ -171,6 +171,12 @@ def chocolate_milk():
             + rect(62, 100, 76, 48, "#fff3dc") + path("M88 120 q12 14 24 0", stroke="#5a3a24", width=5) + path("M72 88 V96 M72 154 V170", stroke="#ffffff66", width=5))
 
 
+def dip(colour, shine, mark=""):
+    return (path("M36 112 H164 L148 180 H52 Z", "#8fb3c4") + path("M36 112 H58 L70 180 H52 Z", "#6f97aa")
+            + f'<ellipse cx="100" cy="112" rx="68" ry="24" fill="#6f97aa"/><ellipse cx="100" cy="112" rx="58" ry="18" fill="{colour}"/>'
+            + path("M62 110 q16 -12 36 -6 t34 2", stroke=shine, width=6) + mark)
+
+
 COLA = soda("#4a2318", path("M76 120 q12 -12 24 0 t24 0", stroke="#d8432f", width=7))
 PICTURES = {
     **BURGERS,
@@ -181,6 +187,9 @@ PICTURES = {
     "shake-vanilla": shake("#fbe7a8", dot(92, 52, 4, "#e3c35b") + dot(112, 62, 4, "#e3c35b")),
     "shake-strawberry": shake("#f49ab0", path("M86 54 q14 -12 28 0 q-2 20 -14 26 q-12 -6 -14 -26 Z", "#dd3b4f") + path("M90 50 l10 6 l10 -6", stroke="#5f9a30", width=5)),
     "shake-chocolate": shake("#8a5a36", path("M76 66 q12 -16 24 -6 t24 2", stroke="#5a3a24", width=6)),
+    "dip-ketchup": dip("#cf2f22", "#ee6a58"), "dip-mayo": dip("#fbf0c9", "#ffffff"),
+    "dip-remoulade": dip("#e8c840", "#f7e48a", "".join(dot(x, y, 3, "#6f9a35") for x, y in ((72, 118), (96, 122), (122, 117), (138, 110)))),
+    "dip-barbecue": dip("#6b2a17", "#a4553a"),
     "hot-dog": hot_dog("#c4472f", MUSTARD),
     "hot-dog-all": hot_dog("#c4472f", TOPPING + MUSTARD),
     "hot-dog-vegan": hot_dog("#a9743f", path("M48 98 q8 -12 16 0 t16 2 t16 0 t16 0 t16 -2 t16 -2", stroke=LETTUCE, width=8)),
