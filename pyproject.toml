@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos-skill-shopkeeper"
+version = "0.1.0a1"
+description = "Order at a drive-in by talking, as with a person - a demo of a whole conversation in OpenVoiceOS, with pictures"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "Andreas Lorensen"}]
+requires-python = ">=3.10"
+keywords = ["ovos", "openvoiceos", "skill", "voice", "assistant", "demo", "conversation", "ordering", "drive-in"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Intended Audience :: End Users/Desktop",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = ["ovos-workshop>=0.0.15,<10.0.0"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/andlo/ovos-skill-shopkeeper"
+Issues = "https://github.com/andlo/ovos-skill-shopkeeper/issues"
+Icon = "https://raw.githubusercontent.com/andlo/ovos-skill-shopkeeper/main/icon.png"
+
+[project.entry-points."opm.skill"]
+"ovos-skill-shopkeeper.andlo" = "ovos_skill_shopkeeper:ShopkeeperSkill"
+
+[tool.setuptools]
+packages = ["ovos_skill_shopkeeper"]
+
+[tool.setuptools.package-dir]
+ovos_skill_shopkeeper = ""
+
+[tool.setuptools.package-data]
+ovos_skill_shopkeeper = ["locale/**/*", "shops/**/*", "pictures/*.svg", "*.json", "icon.png", "icon.svg"]

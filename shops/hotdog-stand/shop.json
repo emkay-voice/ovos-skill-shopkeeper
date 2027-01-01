@@ -1,0 +1,20 @@
+{
+  "colour": "#2b6cb0",
+  "scale": {"size.small": 0.75},
+  "items": {
+    "hot_dog": {"price": 32, "picture": "hot-dog",
+      "pictures": {"everything": "hot-dog-all", "plain": "hot-dog"},
+      "choices": {"style": {"everything": 0, "plain": 0}},
+      "extras": {"fried_onion": 2, "remoulade": 0}, "without": ["onion", "pickles", "mustard", "ketchup"]},
+    "french_hot_dog": {"price": 30, "picture": "french-hot-dog",
+      "choices": {"dressing": {"french_dressing": 0, "garlic": 0, "ketchup_dressing": 0}}},
+    "vegan_hot_dog": {"price": 34, "picture": "hot-dog-vegan",
+      "extras": {"fried_onion": 2, "remoulade": 0}, "without": ["onion", "pickles", "mustard", "ketchup"]},
+    "sausage": {"price": 35, "picture": "sausage-plate", "choices": {"kind": {"red": 0, "grilled": 3}},
+      "without": ["bread", "mustard", "ketchup"]},
+    "fries": {"price": 25, "picture": "fries", "choices": {"size": {"small": 0, "large": 10}}, "without": ["salt"]},
+    "chocolate_milk": {"price": 18, "picture": "chocolate-milk"},
+    "cola": {"price": 20, "picture": "cola"},
+    "water": {"price": 15, "picture": "water"}
+  }
+}

@@ -1,0 +1,15 @@
+# The bus messages this repo sends and hears. Format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  ovos.phal.sensor.get:
+    when: 'the skill starts: does the screen stand or lie?'
+    data: '{sensor_ids: [screen_orientation]}'
+listens:
+  gui.interaction:
+    does: 'a tap on one of the pictures to choose from (SYSTEM_select)'
+  ovos-skill-shopkeeper.andlo.select:
+    does: 'the same from an older GUI'
+  ovos.phal.sensor:
+    does: 'the screen was turned: the next picture fits it'
+  ovos.phal.sensor.get.response:
+    does: 'how the screen stands'

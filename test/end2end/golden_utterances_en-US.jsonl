@@ -1,0 +1,15 @@
+{"utterance": "open the drive in", "lang": "en-US", "skill_id": "ovos-skill-shopkeeper.andlo", "intent_label": "order.intent"}
+{"utterance": "open the drive through", "lang": "en-US", "skill_id": "ovos-skill-shopkeeper.andlo", "intent_label": "order.intent"}
+{"utterance": "open the drive in demo", "lang": "en-US", "skill_id": "ovos-skill-shopkeeper.andlo", "intent_label": "order.intent"}
+{"utterance": "start the drive in demo", "lang": "en-US", "skill_id": "ovos-skill-shopkeeper.andlo", "intent_label": "order.intent"}
+{"utterance": "drive up to the drive in", "lang": "en-US", "skill_id": "ovos-skill-shopkeeper.andlo", "intent_label": "order.intent"}
+{"utterance": "i want to order food at the drive in", "lang": "en-US", "skill_id": "ovos-skill-shopkeeper.andlo", "intent_label": "order.intent"}
+{"utterance": "open the burger corner", "lang": "en-US", "skill_id": "ovos-skill-shopkeeper.andlo", "intent_label": "order.intent"}
+{"utterance": "open the burger bar", "lang": "en-US", "skill_id": "ovos-skill-shopkeeper.andlo", "intent_label": "order.intent"}
+{"utterance": "open the hot dog stand", "lang": "en-US", "skill_id": "ovos-skill-shopkeeper.andlo", "intent_label": "order.intent"}
+{"utterance": "go to the hot dog stand", "lang": "en-US", "skill_id": "ovos-skill-shopkeeper.andlo", "intent_label": "order.intent"}
+{"utterance": "i would like to order a burger", "lang": "en-US", "skill_id": "ovos-skill-shopkeeper.andlo", "intent_label": "order.intent"}
+{"utterance": "i would like to order a burger meal", "lang": "en-US", "skill_id": "ovos-skill-shopkeeper.andlo", "intent_label": "order.intent"}
+{"utterance": "i would like to order a hot dog at the hot dog stand", "lang": "en-US", "skill_id": "ovos-skill-shopkeeper.andlo", "intent_label": "order.intent"}
+{"utterance": "start the ordering demo", "lang": "en-US", "skill_id": "ovos-skill-shopkeeper.andlo", "intent_label": "order.intent"}
+{"utterance": "show me the shop demo", "lang": "en-US", "skill_id": "ovos-skill-shopkeeper.andlo", "intent_label": "order.intent"}

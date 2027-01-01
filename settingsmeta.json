@@ -1,0 +1,43 @@
+{
+  "skillMetadata": {
+    "sections": [
+      {
+        "name": "Shopkeeper",
+        "fields": [
+          {
+            "name": "shop",
+            "type": "select",
+            "label": "Shop when none is named",
+            "options": "Burger bar (drive-in)|burger-bar;Hot dog stand|hotdog-stand",
+            "value": "burger-bar"
+          },
+          {
+            "name": "shops_dir",
+            "type": "text",
+            "label": "Folder with your own shops",
+            "value": ""
+          },
+          {
+            "name": "minutes",
+            "type": "number",
+            "label": "Minutes of silence before the order is forgotten",
+            "value": 5
+          },
+          {
+            "name": "pictures",
+            "type": "checkbox",
+            "label": "Show pictures",
+            "value": "true"
+          },
+          {
+            "name": "layout",
+            "type": "select",
+            "label": "Screen",
+            "options": "Auto|auto;Standing|portrait;Lying|landscape",
+            "value": "auto"
+          }
+        ]
+      }
+    ]
+  }
+}
