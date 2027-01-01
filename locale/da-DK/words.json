@@ -1,5 +1,5 @@
 {
-  "numbers": "nul|en/et/én/ét|to|tre|fire|fem|seks|syv|otte|ni|ti|elleve|tolv|tretten|fjorten|femten|seksten|sytten|atten|nitten|tyve",
+  "numbers": "nul|en/et/én/ét/ene|to|tre|fire|fem|seks|syv|otte|ni|ti|elleve|tolv|tretten|fjorten|femten|seksten|sytten|atten|nitten|tyve",
   "suffixes": "erne|ene|ere|en|et|er|ne|e|n|t|s",
   "and": "og|plus|samt",
   "with": "med",
@@ -23,7 +23,7 @@
   "correction": "nej vent|nej forresten|vent nej|eller nej|nej jeg mener|nej jeg mente|jeg mener|jeg mente|undskyld jeg mener|vent lige|nej nej",
   "remove": "drop|fjern|slet|glem|tag væk|vil ikke have|skal ikke have|fortryder|ikke alligevel|uden alligevel",
   "instead": "i stedet|i stedet for|hellere",
-  "change": "gør|ændr|lav|skift",
+  "change": "lad os sige|gør|ændr|lav|skift",
   "in_all": "i alt",
   "more": "en til|et til|én til|to til|tre til|en mere|to mere|tre mere|en ekstra",
   "ordinals": "første/den første/nummer et/nummer en/etteren|anden/den anden/nummer to/toeren|tredje/den tredje/nummer tre/treeren|fjerde/den fjerde/nummer fire/fireren|femte/den femte/nummer fem",

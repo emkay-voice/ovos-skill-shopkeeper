@@ -341,6 +341,8 @@ class Counter:
         line = self._line(asked.get("line"))
         if line and not said.lines and said.num and self.shop.items.get(line["item"], {}).get("counted_by") == asked.get("choice", ""):
             said.missed = []            # "nine is even better" answers how many
+        if remove and said.lines:
+            said.missed = []            # "drop the shake, I'm on a diet"
         if said.missed:
             reply.mood = "sad"
             reply.parts.append(self.say("not_on_menu", things=self.listing(said.missed)))
@@ -354,7 +356,7 @@ class Counter:
                 return True
         if not corrects and asked and self._answer(text, said, asked, reply):
             return True
-        if said.num and change and said.empty and self.lines:       # "make it two"
+        if said.num and (change or instead) and said.empty and self.lines:       # "make it two"
             self._focused()["n"] = said.num
             self._changed(self._focused())
             return True

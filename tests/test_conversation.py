@@ -92,6 +92,25 @@ def test_second_thoughts(counter):
     assert order(c) == ""
 
 
+def test_how_many_after_all(counter):
+    c = counter("en-US")
+    talk(c, "a strawberry milkshake, please", "Make that two.")
+    assert order(c) == "2 milkshake strawberry"
+    talk(c, "let's say three")
+    assert order(c) == "3 milkshake strawberry"
+    talk(c, "remove one of the milkshakes")
+    assert order(c) == "2 milkshake strawberry"
+    reply = talk(c, "take off the milkshakes, I'm on a diet")
+    assert order(c) == "" and "diet" not in reply.text
+    c = counter()
+    talk(c, "en jordbær milkshake", "gør det til to")
+    assert order(c) == "2 milkshake strawberry"
+    talk(c, "fjern den ene milkshake")
+    assert order(c) == "1 milkshake strawberry"
+    talk(c, "to i stedet", "ketchup", "og drop ketchuppen, det har jeg derhjemme")
+    assert order(c) == "2 milkshake strawberry"
+
+
 def test_in_all(counter):
     c = counter()
     talk(c, "en stor cola", "to cola i alt")

@@ -226,7 +226,8 @@ class Understanding:
                         self._give(line, o)
                     said.lines.append(line)
                     num, times, opts, mode, apart = None, None, [], None, False
-        not_on_menu()
+        if not_on_menu():
+            num = None if said.lines else num
         last = said.lines[-1] if said.lines else None
         for o in opts:
             if last and self._takes(last, o):
