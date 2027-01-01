@@ -188,7 +188,8 @@ def test_a_box_there_is_not(counter, said, offer):
 def test_the_offer_can_be_turned_down(counter):
     for answer, wanted in (("no, twelve", "12"), ("twelve please", "12"), ("nine is even better", "9")):
         c = counter("en-US")
-        talk(c, "some chicken", "Nuggets. Eight of them, please.", answer)
+        reply = talk(c, "some chicken", "Nuggets. Eight of them, please.", answer)
+        assert "sorry" not in reply.text.lower() and reply.mood is None
         assert order(c) == f"1 nuggets {wanted}"
     c = counter()
     assert "Må det være 9?" in talk(c, "nuggets", "otte").text

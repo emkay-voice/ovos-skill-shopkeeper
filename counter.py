@@ -338,6 +338,9 @@ class Counter:
         instead = corrects or says(text, phrases(words["instead"]))
         change = says(text, phrases(words["change"]))
         asked = self.state["asked"] or {}
+        line = self._line(asked.get("line"))
+        if line and not said.lines and said.num and self.shop.items.get(line["item"], {}).get("counted_by") == asked.get("choice", ""):
+            said.missed = []            # "nine is even better" answers how many
         if said.missed:
             reply.mood = "sad"
             reply.parts.append(self.say("not_on_menu", things=self.listing(said.missed)))
