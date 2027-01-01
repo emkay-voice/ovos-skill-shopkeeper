@@ -1,9 +1,11 @@
 """Whole conversations."""
 import json
+import re
+from pathlib import Path
 
 import pytest
 
-from ovos_skill_shopkeeper.counter import Counter
+from ovos_skill_shopkeeper.counter import LOCALE, Counter, load_words
 from ovos_skill_shopkeeper.shop import SHOPS, Shop, ShopError, every
 
 from test_understand import short
@@ -312,20 +314,27 @@ def test_hot_dog_stand_is_only_data(counter):
     assert order(c) == "1 hot_dog everything, 1 sausage grilled -bread, 1 water"
 
 
+LANGS = [p.name for p in sorted(Path(LOCALE).iterdir())]
+#: forms one language needs and another does not
+FORMS = r"[.](said|many|the|those|one|short|ask)$|^item[.]\w+[.](size|pieces|style|kind|dressing|flavour)[.]"
+
+
+@pytest.mark.parametrize("lang", LANGS)
 @pytest.mark.parametrize("shop", every())
-def test_shops_are_whole(shop):
-    import re
-    texts = {}
-    for lang in ("da-DK", "en-US"):
-        s = Shop(SHOPS / shop, lang)
-        texts[lang] = {k for k in s.texts if not re.search(r"[.](said|many|the|those|one|short)$", k)}
-        for item in s.items:
-            assert s.picture(item)[0], f"{item} has no picture"
-            for name in s.items[item].get("pictures", {}):
-                assert s.picture(item, {"x": name})[0]
-            for choice in s.choices(item):
-                assert "{options}" in s.text(f"ask.{choice}")
-    assert texts["da-DK"] - {"split"} == texts["en-US"] - {"split"}
+def test_shops_are_whole(shop, lang):
+    s, english = Shop(SHOPS / shop, lang), Shop(SHOPS / shop, "en-US")
+    assert s.lang == lang
+    for item in s.items:
+        assert s.picture(item)[0], f"{item} has no picture"
+        for name in s.items[item].get("pictures", {}):
+            assert s.picture(item, {"x": name})[0]
+        for choice in s.choices(item):
+            assert "{options}" in s.text(f"ask.{choice}")
+    keys = [{k for k in x.texts if not re.search(FORMS, k)} - {"split"} for x in (s, english)]
+    assert keys[0] == keys[1]
+    for key in keys[0]:                     # the same {fields}, except those a language can do without
+        fields = [set(re.findall(r"{(\w+)}", x.texts[key])) for x in (s, english)]
+        assert fields[0] <= fields[1] | {"the"}, key
 
 
 def test_a_shop_with_a_mistake_says_what(tmp_path):
@@ -336,6 +345,12 @@ def test_a_shop_with_a_mistake_says_what(tmp_path):
         Shop(tmp_path / "x", "en-US")
 
 
-def test_both_languages_have_the_same_words():
-    from ovos_skill_shopkeeper.counter import load_words
-    assert set(load_words("da-DK")) == set(load_words("en-US")) - {"fixes"}
+@pytest.mark.parametrize("lang", LANGS)
+def test_every_language_has_the_same_words(lang):
+    words, english = load_words(lang), load_words("en-US")
+    assert set(words) - {"fixes"} == set(english) - {"fixes"}
+    for key in words:
+        if key.startswith("say."):
+            fields = [set(re.findall(r"{(\w+)}", w[key])) for w in (words, english)]
+            assert fields[0] <= fields[1] | {"the", "item"}, key
+    assert len(words["numbers"].split("|")) == 21

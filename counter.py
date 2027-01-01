@@ -79,7 +79,7 @@ class Counter:
         beside = []
         for choice in self.shop.choices(item):
             option = line["opts"].get(choice)
-            name = self.shop.option_name(choice, option, many) if option else self.shop.text(f"{choice}.none")
+            name = self.shop.option_name(choice, option, many, item) if option else self.shop.text(f"{choice}.none")
             if "{" + choice + "}" in text:
                 text = text.replace("{" + choice + "}", name)
             elif option:
@@ -179,7 +179,11 @@ class Counter:
     def welcome(self, text=""):
         """The first words; an order said with it is taken at once."""
         hello = self.rng.choice(phrases(self.shop.text("welcome")))
-        if text and self.understanding.read(self.understanding.normalise(text)).lines:
+        text = self.understanding.normalise(text)
+        names = phrases(self.shop.text("names")) + [self.shop.text("title")]
+        for name in sorted(names, key=len, reverse=True):          # "open the hot dog stand" orders no hot dog
+            text = re.sub(pattern(self.understanding.normalise(name)), " ", text)
+        if text.strip() and self.understanding.read(text).lines:
             reply = self.hear(text)
             first = hello.split("!")[0] + "!" if "!" in hello else hello
             reply.parts.insert(0, first)
@@ -736,7 +740,7 @@ class Counter:
                     asked = {"kind": "offer" if offer else "choice", "line": line["id"], "choice": choice}
                     every = self.shop.choices(line["item"])[choice]
                     options = [o for o in every if o in line["narrow"].get(choice, every)]
-                    names = [self.shop.option_name(choice, o, line["n"] > 1) for o in options]
+                    names = [self.shop.option_name(choice, o, line["n"] > 1, line["item"], True) for o in options]
                     text = self.shop.text(f"ask.{choice}").replace("{the}", self.the(line)).replace(
                         "{options}", self.listing([self.shop.short(o) if o in self.shop.items else name
                                                    for o, name in zip(options, names)], "list_or"))

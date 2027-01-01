@@ -175,7 +175,9 @@ class Understanding:
                 mode = None if mode == "for" else mode
             elif kind == "num":
                 not_on_menu()
-                unknown, mode = [], None
+                unknown = []
+                if not (mode == "with" and value == 1):        # "a meal with a cola"
+                    mode = None
                 num = value
             elif kind == "times":
                 times, num = num, None
@@ -197,6 +199,10 @@ class Understanding:
                     continue
                 accepts = ingredients and last and not apart and num is None and self._accepts(last, ingredients[0])
                 chosen = options and mode != "without" and last and not apart and self._takes(last, options)
+                if items and mode == "with" and chosen and num is None:     # "a French hot dog with ketchup"
+                    self._give(last, options)
+                    unknown = []
+                    continue
                 if ingredients and not chosen and (mode == "without" or accepts or not items):
                     target = last or {"extra": said.extra, "without": said.without}
                     target["without" if mode == "without" else "extra"].append(ingredients[0])
@@ -209,13 +215,17 @@ class Understanding:
                 elif items:
                     ids = items[0]
                     unknown = []
-                    if mode == "with" and last and self._part_of(last, ids):
+                    close = last and not apart and num is None and self._is_meal(last)      # "menu cheeseburger coca"
+                    if last and (mode == "with" or close) and self._part_of(last, ids):
+                        num = None
                         continue
                     if last and not apart and num is None and self._absorb(last, ids):
                         for o in opts:
                             self._give(last, o)
                         opts, mode = [], None
                         continue
+                    if last and not last["counted"] and len(last["ids"]) > 1 and self._wide(last["ids"]):
+                        said.lines.pop()                    # "to drink, a coffee": the wide wish was only the heading
                     line = {"ids": list(ids), "n": 1, "counted": num is not None, "opts": {},
                             "extra": [], "without": [], "narrow": {}, "spare": list(opts)}
                     if num is not None and not self._pieces(line, num):
@@ -270,6 +280,13 @@ class Understanding:
         if offer:                                  # eight, where there are boxes of six and nine
             line["offer"] = {"choice": choice, "asked": num, "offer": offer}
         return bool(offer)
+
+    def _wide(self, ids):
+        """Something to drink, a dip: the shop has a question of its own for it."""
+        return bool(self.shop.text("ask.either." + "+".join(ids)))
+
+    def _is_meal(self, line):
+        return len(line["ids"]) == 1 and "absorbs" in self.shop.items[line["ids"][0]]
 
     def _part_of(self, line, ids):
         """"A meal with cola": the cola is the meal's drink."""

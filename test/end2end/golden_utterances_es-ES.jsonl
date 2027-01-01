@@ -1,0 +1,14 @@
+{"utterance": "abre el drive in", "lang": "es-ES", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "abre el autoservicio de hamburguesas", "lang": "es-ES", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "abre la demo del drive in", "lang": "es-ES", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "empieza la demo del drive in", "lang": "es-ES", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "ve al drive in", "lang": "es-ES", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "quiero pedir comida en el drive in", "lang": "es-ES", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "abre el rincón de la hamburguesa", "lang": "es-ES", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "abre el puesto de perritos", "lang": "es-ES", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "ve al puesto de perritos calientes", "lang": "es-ES", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "quiero pedir una hamburguesa", "lang": "es-ES", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "quiero pedir un menú de hamburguesa", "lang": "es-ES", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "quiero pedir un perrito en el puesto de perritos", "lang": "es-ES", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "empieza la demo de pedidos", "lang": "es-ES", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "enséñame la demo de la tienda", "lang": "es-ES", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}

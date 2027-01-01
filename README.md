@@ -6,7 +6,7 @@
 
 *[Watch the film](https://github.com/emkay-voice/ovos-skill-shopkeeper/blob/main/docs/film.mp4) (3 minutes). The answers and the screen are the skill's own; the voices are added afterwards.*
 
-Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS. In English and Danish.
+Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS. In English, Danish, German, French and Spanish.
 
 ## It is a demo
 
@@ -93,7 +93,9 @@ For example, the hot dog stand, and more time to think:
 
 ## Languages
 
-English and Danish, because it is a demo: here a new language is not only a translation. The shopkeeper has to *understand* "without", "no, wait" and "make that two" in it as well. A new language needs `locale/<language>/` and a language file in each shop.
+English, Danish, German, French and Spanish. The German, French and Spanish are machine translated, and nobody who speaks them has read them yet, so corrections are very welcome.
+
+Here a new language is not only a translation. The shopkeeper has to *understand* "without", "no, wait" and "make that two" in it as well, and bend its words the right way: "ein großes Menü" but "eine große Cola". A new language needs `locale/<language>/` and a language file in each shop, and sentences in `tests/test_languages.py`. [Make a shop](https://github.com/emkay-voice/ovos-skill-shopkeeper/blob/main/docs/make-a-shop.md) tells about the forms.
 
 ## Category
 

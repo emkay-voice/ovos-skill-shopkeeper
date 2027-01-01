@@ -1,0 +1,14 @@
+{"utterance": "ouvre le drive", "lang": "fr-FR", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "ouvre le drive in", "lang": "fr-FR", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "ouvre la démo du drive", "lang": "fr-FR", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "lance la démo du drive", "lang": "fr-FR", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "va au drive", "lang": "fr-FR", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "je veux commander à manger au drive", "lang": "fr-FR", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "ouvre le coin du burger", "lang": "fr-FR", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "ouvre le stand à hot dogs", "lang": "fr-FR", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "va au stand à hot dogs", "lang": "fr-FR", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "je voudrais commander un burger", "lang": "fr-FR", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "je voudrais commander un menu burger", "lang": "fr-FR", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "je voudrais commander un hot dog au stand à hot dogs", "lang": "fr-FR", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "lance la démo de commande", "lang": "fr-FR", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}
+{"utterance": "montre moi la démo du magasin", "lang": "fr-FR", "skill_id": "ovos-skill-shopkeeper.emkay-voice", "intent_label": "order.intent"}

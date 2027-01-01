@@ -74,6 +74,7 @@ A mistake in the files is told when the shop opens, with the name of what is mis
 ```
 
 - `.said` is what people say besides the name, with `|` between.
+- An option can have a form of its own for one item, where the language needs it: `size.large.one` is "große", and `item.meal.size.large.one` is "großes". `.ask` is the form in a question: "klein, mittel oder groß?"
 - `.short` is used in questions, where "cheese, chicken or veggie?" is enough.
 - `either.a+b` is a word that can mean more than one thing. It makes the shopkeeper ask, and show both.
 - `ask.either.a+b` is the question for a wide wish, such as "something to drink". Without it the shopkeeper says "Do you mean … or …?".

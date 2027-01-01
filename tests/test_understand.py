@@ -21,6 +21,7 @@ DANISH = [
 ENGLISH = [
     ("a coke", "1 cola"), ("two large colas", "2 cola large"), ("I'd like a cheeseburger, please", "1 cheeseburger"),
     ("a burger with no onion", "1 ?4 -onion"), ("a hamburger without pickles and ketchup", "1 hamburger -pickles -ketchup"),
+    ("a large cheeseburger meal with a coke", "1 meal cheeseburger cola large"), ("a meal with a coke and a coffee", "1 meal cola, 1 coffee"),
     ("a large cheeseburger meal with coke", "1 meal cheeseburger cola large"), ("two chicken burger meals", "2 meal chicken_burger"),
     ("nine nuggets", "1 nuggets 9"), ("Nuggets. Nine of them.", "1 nuggets 9"), ("Barbecue. No, wait. Ketchup.", "1 ketchup"),
     ("a six piece chicken nuggets", "1 nuggets 6"), ("small fries and a water", "1 fries small, 1 water"),

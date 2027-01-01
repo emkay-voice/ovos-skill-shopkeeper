@@ -1,0 +1,23 @@
+{
+  "skill_id": "ovos-skill-shopkeeper.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-shopkeeper",
+  "package_name": "ovos-skill-shopkeeper",
+  "pip_spec": "ovos-skill-shopkeeper",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Shopkeeper",
+  "description": "Pedir en un drive-in hablando, como con una persona: varias cosas a la vez, preguntas cuando hay dudas, cambios de idea, e imágenes de todo. Una demo: no se pide nada.",
+  "examples": [
+    "Abre el drive in",
+    "Quiero pedir una hamburguesa",
+    "Abre el puesto de perritos"
+  ],
+  "tags": [
+    "emkay",
+    "demo",
+    "conversation",
+    "ordering",
+    "drive-in"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-shopkeeper/main/icon.png"
+}

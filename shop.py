@@ -11,7 +11,6 @@ from .understand import phrases
 HERE = Path(__file__).resolve().parent
 SHOPS = HERE / "shops"
 PICTURES = HERE / "pictures"
-LANGS = ("da-DK", "en-US")
 
 
 class ShopError(ValueError):
@@ -105,7 +104,9 @@ class Shop:
     def names(self):
         """Everything that can be said: (kind, value, [names])."""
         for item in self.items:
-            said = phrases(self.text(f"item.{item}.said")) + [self.name(item)]
+            # "{n} burgers au poulet" holds the plural: words that bend inside
+            many = re.sub(r"{\w+}", " ", self.text(f"item.{item}.many"))
+            said = phrases(self.text(f"item.{item}.said")) + [self.name(item)] + ([many] if many.strip() else [])
             yield "item", (item,), said
         for key, text in self.texts.items():           # "chicken" can be the burger or the nuggets
             if key.startswith("either."):
@@ -117,9 +118,9 @@ class Shop:
                     if option in self.items or (choice, option) in seen:
                         continue
                     seen.add((choice, option))
-                    yield "option", (choice, option), phrases(self.text(f"{choice}.{option}.said")) + [
-                        self.text(f"{choice}.{option}.one"), self.text(f"{choice}.{option}.many")
-                        or self.text(f"{choice}.{option}.one")]
+                    forms = [text for key, text in self.texts.items()
+                             if re.search(rf"(^|[.]){choice}[.]{option}[.](one|many|ask)$", key)]
+                    yield "option", (choice, option), phrases(self.text(f"{choice}.{option}.said")) + forms
             for thing in list(self.items[item].get("extras", {})) + self.items[item].get("without", []):
                 if thing not in seen:
                     seen.add(thing)
@@ -134,10 +135,15 @@ class Shop:
         """What a person would say in a question: "cheese or chicken?"."""
         return self.text(f"item.{item}.short") or self.name(item)
 
-    def option_name(self, choice, option, many=False):
+    def option_name(self, choice, option, many=False, item="", asking=False):
+        """"large" as it is said of this item: "ein großes Menü", "eine große Cola", and "groß" in a question."""
         if option in self.items:
             return self.name(option)
-        return (many and self.text(f"{choice}.{option}.many")) or self.text(f"{choice}.{option}.one")
+        for form in (["ask"] if asking else []) + (["many"] if many else []) + ["one"]:
+            for key in (f"item.{item}.{choice}.{option}.{form}", f"{choice}.{option}.{form}"):
+                if self.text(key):
+                    return self.text(key)
+        return ""
 
     def price(self, line):
         """What one order line costs."""
