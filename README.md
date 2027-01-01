@@ -1,6 +1,21 @@
 # <img src='https://raw.githubusercontent.com/andlo/ovos-skill-shopkeeper/main/icon.png' card_color='#c8452d' width='50' height='50' style='vertical-align:bottom'/> Shopkeeper
 
-Order at a drive-in by talking, as you would with a person. A demo of a whole conversation in OpenVoiceOS: nothing is ordered, and no food comes. Works on any OpenVoiceOS, also [Emkay](https://emkay.ai), in English and Danish.
+**A demo.** Shopkeeper shows what a voice assistant can also be used for: a whole conversation, in this case ordering at a drive-in. It greets you, takes the order, asks when something is missing or unclear, and reads the order back, as a person would.
+
+[![Watch the film: Emkay at the drive-in](https://raw.githubusercontent.com/andlo/ovos-skill-shopkeeper/main/docs/film.jpg)](https://github.com/andlo/ovos-skill-shopkeeper/blob/main/docs/film.mp4)
+
+*[Watch the film](https://github.com/andlo/ovos-skill-shopkeeper/blob/main/docs/film.mp4) (3 minutes). The answers and the screen are the skill's own; the voices are added afterwards.*
+
+Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS. In English and Danish.
+
+## It is a demo
+
+- **Nothing is ordered.** No order is sent anywhere, nobody cooks it, and it never asks for payment. It says so itself at the end.
+- **The shops are made up**, and so are their menus, prices and pictures. They have nothing to do with any real restaurant.
+- **It is not ready for a real counter.** That would take a connection to a till and a kitchen, somebody to take over when it goes wrong, and testing with real voices in real noise. So far it has been tested with typed sentences.
+- **What it is for:** to try, to show others, and to borrow from. If you are making a skill that has to hold a longer conversation, the code is meant to be read.
+
+## A conversation
 
 ![The order on the screen](https://raw.githubusercontent.com/andlo/ovos-skill-shopkeeper/main/docs/screens.png)
 
