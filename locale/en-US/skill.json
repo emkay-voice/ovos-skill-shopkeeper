@@ -1,10 +1,10 @@
 {
-  "skill_id": "ovos-skill-shopkeeper.andlo",
-  "source": "https://github.com/andlo/ovos-skill-shopkeeper",
+  "skill_id": "ovos-skill-shopkeeper.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-shopkeeper",
   "package_name": "ovos-skill-shopkeeper",
   "pip_spec": "ovos-skill-shopkeeper",
   "license": "Apache-2.0",
-  "author": "andlo",
+  "author": "emkay-voice",
   "name": "Shopkeeper",
   "description": "Order at a drive-in by talking, as with a person: several things at once, questions when it is in doubt, second thoughts, and pictures of it all. A demo - nothing is ordered.",
   "examples": [
@@ -13,10 +13,11 @@
     "open the hot dog stand"
   ],
   "tags": [
+    "emkay",
     "demo",
     "conversation",
     "ordering",
     "drive-in"
   ],
-  "icon": "https://raw.githubusercontent.com/andlo/ovos-skill-shopkeeper/main/icon.png"
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-shopkeeper/main/icon.png"
 }

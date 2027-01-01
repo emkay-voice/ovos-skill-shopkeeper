@@ -10,7 +10,7 @@ emits:
 listens:
   gui.interaction:
     does: 'a tap on one of the pictures to choose from (SYSTEM_select)'
-  ovos-skill-shopkeeper.andlo.select:
+  ovos-skill-shopkeeper.emkay-voice.select:
     does: 'the same from an older GUI'
   ovos.phal.sensor:
     does: 'the screen was turned: the next picture fits it'

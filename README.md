@@ -1,10 +1,10 @@
-# <img src='https://raw.githubusercontent.com/andlo/ovos-skill-shopkeeper/main/icon.png' card_color='#c8452d' width='50' height='50' style='vertical-align:bottom'/> Shopkeeper
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-shopkeeper/main/icon.png' card_color='#c8452d' width='50' height='50' style='vertical-align:bottom'/> Shopkeeper
 
 **A demo.** Shopkeeper shows what a voice assistant can also be used for: a whole conversation, in this case ordering at a drive-in. It greets you, takes the order, asks when something is missing or unclear, and reads the order back, as a person would.
 
-[![Watch the film: Emkay at the drive-in](https://raw.githubusercontent.com/andlo/ovos-skill-shopkeeper/main/docs/film.jpg)](https://github.com/andlo/ovos-skill-shopkeeper/blob/main/docs/film.mp4)
+[![Watch the film: Emkay at the drive-in](https://raw.githubusercontent.com/emkay-voice/ovos-skill-shopkeeper/main/docs/film.jpg)](https://github.com/emkay-voice/ovos-skill-shopkeeper/blob/main/docs/film.mp4)
 
-*[Watch the film](https://github.com/andlo/ovos-skill-shopkeeper/blob/main/docs/film.mp4) (3 minutes). The answers and the screen are the skill's own; the voices are added afterwards.*
+*[Watch the film](https://github.com/emkay-voice/ovos-skill-shopkeeper/blob/main/docs/film.mp4) (3 minutes). The answers and the screen are the skill's own; the voices are added afterwards.*
 
 Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS. In English and Danish.
 
@@ -17,7 +17,7 @@ Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS. In English and Dan
 
 ## A conversation
 
-![The order on the screen](https://raw.githubusercontent.com/andlo/ovos-skill-shopkeeper/main/docs/screens.png)
+![The order on the screen](https://raw.githubusercontent.com/emkay-voice/ovos-skill-shopkeeper/main/docs/screens.png)
 
 > - Hello and welcome to The Burger Corner! What can I get you?
 > - *I'd like a cheeseburger meal and two cokes*
@@ -50,7 +50,7 @@ And when you are there:
 - **It asks when it doesn't know.** A missing size, or a word that can mean two things. The screen shows pictures to choose from, and they can be tapped.
 - **It says no nicely.** Ask for eight nuggets, and it is sorry: there are 6, 9 and 12. Then it suggests the nearest.
 - **It reads the order back** whenever you ask, and always before it is done.
-- **Nothing needs the screen.** The conversation is text in and text out ([counter.py](https://github.com/andlo/ovos-skill-shopkeeper/blob/main/counter.py)), so the same shopkeeper could answer a chat or a phone. That connection is not part of this skill.
+- **Nothing needs the screen.** The conversation is text in and text out ([counter.py](https://github.com/emkay-voice/ovos-skill-shopkeeper/blob/main/counter.py)), so the same shopkeeper could answer a chat or a phone. That connection is not part of this skill.
 - **Every customer has an order of their own**, kept by session.
 - **No language model.** It follows rules and the shop's data, so it can't sell what isn't on the menu.
 - **It never guesses about allergies.** It tells you to ask the staff.
@@ -58,13 +58,13 @@ And when you are there:
 Try it without a microphone:
 
 ```bash
-pip install git+https://github.com/andlo/ovos-skill-shopkeeper
+pip install git+https://github.com/emkay-voice/ovos-skill-shopkeeper
 python -m ovos_skill_shopkeeper.chat --lang en-US
 ```
 
 ## Your own shop
 
-A shop is a folder with two kinds of files: what it sells, and what things are called. The burger bar and the hot dog stand are made that way, without a line of code. See [Make a shop](https://github.com/andlo/ovos-skill-shopkeeper/blob/main/docs/make-a-shop.md).
+A shop is a folder with two kinds of files: what it sells, and what things are called. The burger bar and the hot dog stand are made that way, without a line of code. See [Make a shop](https://github.com/emkay-voice/ovos-skill-shopkeeper/blob/main/docs/make-a-shop.md).
 
 ## Settings
 
@@ -72,7 +72,7 @@ Which shop opens when none is named, a folder with your own shops, how long an o
 
 ## Without the control panel
 
-The settings are in `~/.config/mycroft/skills/ovos-skill-shopkeeper.andlo/settings.json`:
+The settings are in `~/.config/mycroft/skills/ovos-skill-shopkeeper.emkay-voice/settings.json`:
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -93,7 +93,7 @@ For example, the hot dog stand, and more time to think:
 
 ## Languages
 
-English and Danish. A new language needs `locale/<language>/` and a language file in each shop.
+English and Danish, because it is a demo: here a new language is not only a translation. The shopkeeper has to *understand* "without", "no, wait" and "make that two" in it as well. A new language needs `locale/<language>/` and a language file in each shop.
 
 ## Category
 
@@ -101,8 +101,12 @@ English and Danish. A new language needs `locale/<language>/` and a language fil
 
 ## Tags
 
-#demo #conversation #ordering #drive-in
+#emkay #demo #conversation #ordering #drive-in
+
+## Questions and ideas
+
+Ask, share an idea or show what you made in [Store & Skills](https://github.com/orgs/emkay-voice/discussions/categories/store-skills) in Emkay's discussions – reading needs no account. Something that doesn't work goes in this repo's [issues](https://github.com/emkay-voice/ovos-skill-shopkeeper/issues).
 
 ## License
 
-Apache-2.0. Made by Andreas Lorensen. The shops, prices and pictures are made up for this skill.
+Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen. The shops, prices and pictures are made up for this skill.

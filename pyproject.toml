@@ -8,9 +8,10 @@ version = "0.1.0a1"
 description = "Order at a drive-in by talking, as with a person - a demo of a whole conversation in OpenVoiceOS, with pictures"
 readme = "README.md"
 license = {text = "Apache-2.0"}
-authors = [{name = "Andreas Lorensen"}]
+authors = [{name = "emkay-voice"}]
+maintainers = [{name = "Andreas Lorensen"}]
 requires-python = ">=3.10"
-keywords = ["ovos", "openvoiceos", "skill", "voice", "assistant", "demo", "conversation", "ordering", "drive-in"]
+keywords = ["ovos", "openvoiceos", "skill", "voice", "assistant", "emkay", "demo", "conversation", "ordering", "drive-in"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "License :: OSI Approved :: Apache Software License",
@@ -24,12 +25,13 @@ dependencies = ["ovos-workshop>=0.0.15,<10.0.0"]
 test = ["pytest"]
 
 [project.urls]
-Homepage = "https://github.com/andlo/ovos-skill-shopkeeper"
-Issues = "https://github.com/andlo/ovos-skill-shopkeeper/issues"
-Icon = "https://raw.githubusercontent.com/andlo/ovos-skill-shopkeeper/main/icon.png"
+Homepage = "https://github.com/emkay-voice/ovos-skill-shopkeeper"
+Issues = "https://github.com/emkay-voice/ovos-skill-shopkeeper/issues"
+Emkay = "https://github.com/emkay-voice/emkay"
+Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-skill-shopkeeper/main/icon.png"
 
 [project.entry-points."opm.skill"]
-"ovos-skill-shopkeeper.andlo" = "ovos_skill_shopkeeper:ShopkeeperSkill"
+"ovos-skill-shopkeeper.emkay-voice" = "ovos_skill_shopkeeper:ShopkeeperSkill"
 
 [tool.setuptools]
 packages = ["ovos_skill_shopkeeper"]
