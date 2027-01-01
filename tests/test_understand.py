@@ -3,7 +3,8 @@ import pytest
 
 DANISH = [
     ("en cola", "1 cola"), ("to store cola", "2 cola large"), ("en stor cola og en lille cola", "1 cola large, 1 cola small"),
-    ("tre colaer", "3 cola"), ("en stor colla", "1 cola large"), ("cola, stor", "1 cola large"),
+    ("tre colaer", "3 cola"), ("en stor colla", "1 cola large"), ("cola, stor", "1 cola large"), ("nuggets, ni", "1 nuggets 9"),
+    ("store cola, to tak", "2 cola large"),
     ("jeg vil gerne have en hamburger tak", "1 hamburger"), ("må jeg bede om to cheeseburgere", "2 cheeseburger"),
     ("en hamburger uden løg", "1 hamburger -onion"), ("en hamburger uden løg og ketchup", "1 hamburger -onion -ketchup"),
     ("en hamburger med ekstra bacon", "1 hamburger +bacon"), ("en burger med ost", "1 cheeseburger"),
@@ -21,7 +22,8 @@ ENGLISH = [
     ("a coke", "1 cola"), ("two large colas", "2 cola large"), ("I'd like a cheeseburger, please", "1 cheeseburger"),
     ("a burger with no onion", "1 ?4 -onion"), ("a hamburger without pickles and ketchup", "1 hamburger -pickles -ketchup"),
     ("a large cheeseburger meal with coke", "1 meal cheeseburger cola large"), ("two chicken burger meals", "2 meal chicken_burger"),
-    ("nine nuggets", "1 nuggets 9"), ("a six piece chicken nuggets", "1 nuggets 6"), ("small fries and a water", "1 fries small, 1 water"),
+    ("nine nuggets", "1 nuggets 9"), ("Nuggets. Nine of them.", "1 nuggets 9"), ("Barbecue. No, wait. Ketchup.", "1 ketchup"),
+    ("a six piece chicken nuggets", "1 nuggets 6"), ("small fries and a water", "1 fries small, 1 water"),
     ("a strawberry milkshake", "1 milkshake strawberry"), ("an ice cream", "1 ice_cream"), ("a cola without ice", "1 cola -ice"),
     ("can I get a soda", "1 ?3"), ("some chicken", "1 ?2"), ("a hamburger with extra cheese", "1 hamburger +cheese"),
     ("a diet coke", "1 cola_zero"), ("a large orange soda and a coffee", "1 orange_soda large, 1 coffee"),

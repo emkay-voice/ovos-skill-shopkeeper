@@ -33,7 +33,7 @@ def test_from_hello_to_done(counter):
 def test_in_doubt_it_asks_and_offers_pictures(counter):
     c = counter()
     reply = talk(c, "en kylling")
-    assert reply.text.endswith("Mener du kylling eller nuggets?")
+    assert reply.text.endswith("Mener du kyllingeburger eller nuggets?")
     assert [o["item"] for o in reply.options] == ["chicken_burger", "nuggets"]
     talk(c, "nuggets", "ni")
     assert order(c) == "1 nuggets 9"
@@ -118,7 +118,7 @@ def test_two_meals_with_different_drinks(counter):
 def test_an_answer_and_one_more_thing(counter):
     c = counter("en-US")
     reply = talk(c, "a cola", "small please, and some chicken")
-    assert "A small cola." in reply.text and "chicken or nuggets" in reply.text
+    assert "A small cola." in reply.text and "chicken burger or nuggets" in reply.text
     talk(c, "nuggets", "nine", "no wait, make it two")
     assert order(c) == "1 cola small, 2 nuggets 9"
 

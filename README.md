@@ -12,7 +12,7 @@ Order at a drive-in by talking, as you would with a person. A demo of a whole co
 > - *Yes*
 > - Sure. A large cheeseburger meal with cola. Would you like the cola small, medium or large?
 > - *Small please, and some chicken*
-> - Certainly. A small cola. Do you mean chicken or nuggets?
+> - Certainly. A small cola. Do you mean chicken burger or nuggets?
 
 ## Examples
 

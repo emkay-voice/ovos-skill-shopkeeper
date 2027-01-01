@@ -10,7 +10,7 @@ import random
 import re
 from pathlib import Path
 
-from .understand import Understanding, phrases, says
+from .understand import Understanding, pattern, phrases, says
 
 LOCALE = Path(__file__).resolve().parent / "locale"
 MISSES = 3           # questions not answered before it is skipped
@@ -250,7 +250,7 @@ class Counter:
 
     def _without_phrases(self, text, key):
         for phrase in sorted(phrases(self.words[key]), key=len, reverse=True):
-            text = f" {text} ".replace(f" {phrase.lstrip('=')} ", " , ").strip()
+            text = re.sub(pattern(phrase.lstrip("=")), ",", text)
         return text
 
     def _about_the_order(self, text, reply):
@@ -316,7 +316,7 @@ class Counter:
         text = f" {text} "
         cut = []
         for phrase in sorted(phrases(self.words["correction"]), key=len, reverse=True):
-            text = text.replace(f" {phrase} ", " \n ")
+            text = re.sub(pattern(phrase), "\n", text)
         for n, part in enumerate(text.split("\n")):
             part = part.strip(" ,")
             if part or n:
@@ -697,7 +697,9 @@ class Counter:
                 line.pop("maybe")
             if line["which"]:
                 asked = {"kind": "which", "line": line["id"]}
-                names = self.listing([self.shop.short(i) for i in line["which"]], "list_or")
+                # "chicken or nuggets?" sounds odd; short names are for longer lists
+                name = self.shop.short if len(line["which"]) > 2 else self.shop.name
+                names = self.listing([name(i) for i in line["which"]], "list_or")
                 group = self._group(line["which"])
                 text = group.replace("{options}", names) if group else self.say("which", options=names)
                 reply.options = [{"value": f"{line['id']}:which:{i}", "label": self.shop.name(i), "item": i, "opts": {}}

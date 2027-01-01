@@ -30,6 +30,11 @@ def normalise(text, split=()):
     return " ".join(text.split())
 
 
+def pattern(phrase):
+    """A phrase to look for in a sentence, also with a pause in it: "no, wait"."""
+    return r"(?<!\S)" + r"(?: ,)* ".join(re.escape(word) for word in phrase.split()) + r"(?!\S)"
+
+
 def says(text, wanted):
     """Is one of the phrases in the text? "=yes" must be all that is said."""
     bare = " ".join(text.replace(",", " ").split())
@@ -228,6 +233,10 @@ class Understanding:
                 self._give(last, o)
             else:
                 said.opts.update(dict(o))
+        if last and num is not None and not last["counted"]:         # "nuggets, nine of them", "cola, two please"
+            if not self._pieces(last, num):
+                last["n"] = num
+            last["counted"], num = True, None
         said.num = num
         for line in said.lines:
             line["n"] = max(1, min(line["n"], 99))
