@@ -93,6 +93,11 @@ class Shop:
     def choices(self, item):
         return self.items[item].get("choices", {})
 
+    def nearest(self, item, num):
+        """The box that comes closest to a number there is no box for. A few ("two nuggets") means boxes."""
+        sizes = [int(o) for o in self.choices(item)[self.items[item]["counted_by"]]]
+        return str(min(sizes, key=lambda s: (abs(s - num), -s))) if num > min(sizes) / 2 else None
+
     def ingredients(self, item):
         """What can be left out of an item or added to it."""
         return self.items[item].get("without", []) + list(self.items[item].get("extras", {}))

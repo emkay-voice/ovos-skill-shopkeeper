@@ -38,6 +38,14 @@ def test_two_customers_never_share_an_order(skill):
     assert skill.stop_session(Session("one")) and skill.can_converse(message("x", "two", "c"))
 
 
+def test_the_face_is_sad_before_the_words(skill):
+    skill.handle_order(message("open the drive in"))
+    seen = []
+    skill.bus.on("ovos.face.expression", lambda m: seen.append((m.data["steps"][0]["name"], len(skill.said))))
+    skill.converse(message("eight nuggets", kind="c"))
+    assert seen == [("sad", 1)] and len(skill.said) == 2
+
+
 def test_a_tap(skill):
     skill.handle_order(message("i would like to order a burger"))
     value = skill.pages[-1][1]["items"][2]["value"]

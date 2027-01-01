@@ -29,6 +29,7 @@ class Reply:
         self.prompt = ""         # the question alone
         self.over = False        # the conversation has ended
         self.show = "order"      # order, menu or done
+        self.mood = None         # "sad" when something can't be had
 
     @property
     def text(self):
@@ -121,7 +122,8 @@ class Counter:
 
     def _add(self, said):
         line = {"id": self.state["next"], "item": None, "which": None, "n": said["n"], "opts": dict(said["opts"]),
-                "extra": list(said["extra"]), "without": list(said["without"]), "narrow": dict(said["narrow"])}
+                "extra": list(said["extra"]), "without": list(said["without"]), "narrow": dict(said["narrow"]),
+                "offer": said.get("offer")}
         self.state["next"] += 1
         self.lines.append(line)
         if len(said["ids"]) == 1:
@@ -202,7 +204,7 @@ class Counter:
         done = says(text, phrases(self.words["done"]))
         asked = self.state["asked"] or {}
         understood = True
-        refuses = asked.get("kind") in ("which", "choice") and len(text.split()) < 4 and self._yes_no(text) is False
+        refuses = asked.get("kind") in ("which", "choice", "offer") and len(text.split()) < 4 and self._yes_no(text) is False
         if done and not refuses and asked.get("kind") not in ("confirm", "in_meal"):
             self.state["closing"] = True
             text_left = self._without_phrases(text, "done")
@@ -337,6 +339,7 @@ class Counter:
         change = says(text, phrases(words["change"]))
         asked = self.state["asked"] or {}
         if said.missed:
+            reply.mood = "sad"
             reply.parts.append(self.say("not_on_menu", things=self.listing(said.missed)))
         if remove:
             return self._remove(said)
@@ -570,6 +573,7 @@ class Counter:
                     line[how] += said.lines[0][how]
                 if said.lines[0]["counted"]:
                     line["n"] = said.lines[0]["n"]
+                line["offer"] = said.lines[0].get("offer")
             if len(picked) > 1 and len(said.lines) == len(picked):      # "one of each": each on its own line
                 line["n"] = said.lines[0]["n"]
                 for w in said.lines[1:]:
@@ -579,6 +583,12 @@ class Counter:
                 self._settle(line, picked[0])
             else:
                 line["which"] = picked
+            self.changed_by_answer(line)
+            return True
+        if kind == "offer" and yes is not None and said.num is None:          # "no, twelve" says more than no
+            if yes:
+                line["opts"][asked["choice"]] = line["offer"]["offer"]
+            line["offer"] = None
             self.changed_by_answer(line)
             return True
         return self._answer_choice(text, said, line, asked["choice"])
@@ -628,6 +638,11 @@ class Counter:
             return False
         option = said.opts.get(choice) or (str(said.num) if str(said.num) in every else None) \
             or self._pick(text, options, said)
+        if not option and said.num and self.shop.items[line["item"]].get("counted_by") == choice:
+            offer = self.shop.nearest(line["item"], said.num)
+            if offer:
+                line["offer"] = {"choice": choice, "asked": said.num, "offer": offer}
+                return True
         if not option:
             return False
         for c, o in {**said.opts, choice: option}.items():
@@ -712,13 +727,18 @@ class Counter:
                     text = self.say("in_meal_many" if drink["n"] > 1 else "in_meal", the=self.the(line),
                                     item=self.the(drink))
                 else:
-                    asked = {"kind": "choice", "line": line["id"], "choice": choice}
+                    offer = line.get("offer") if (line.get("offer") or {}).get("choice") == choice else None
+                    asked = {"kind": "offer" if offer else "choice", "line": line["id"], "choice": choice}
                     every = self.shop.choices(line["item"])[choice]
                     options = [o for o in every if o in line["narrow"].get(choice, every)]
                     names = [self.shop.option_name(choice, o, line["n"] > 1) for o in options]
                     text = self.shop.text(f"ask.{choice}").replace("{the}", self.the(line)).replace(
                         "{options}", self.listing([self.shop.short(o) if o in self.shop.items else name
                                                    for o, name in zip(options, names)], "list_or"))
+                    if offer:
+                        text = self.say("offer", asked=offer["asked"], item=self.shop.name(line["item"]),
+                                        options=self.listing(names), offer=offer["offer"])
+                        reply.mood = "sad" if before.get("kind") != "offer" else reply.mood
                     reply.options = [{"value": f"{line['id']}:{choice}:{o}", "label": name,
                                       "item": o if o in self.shop.items else line["item"],
                                       "opts": {} if o in self.shop.items else {**line["opts"], choice: o}}

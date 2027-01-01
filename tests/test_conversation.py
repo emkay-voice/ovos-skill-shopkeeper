@@ -175,10 +175,38 @@ def test_something_to_eat_shows_the_menu(counter):
     assert talk(counter(), "noget at spise").show == "menu"
 
 
+@pytest.mark.parametrize("said, offer", [("eight nuggets", "9"), ("seven nuggets", "6"), ("ten nuggets", "9"), ("25 nuggets", "12"),
+                                         ("nuggets, eight of them", "9")])
+def test_a_box_there_is_not(counter, said, offer):
+    c = counter("en-US")
+    reply = talk(c, said)
+    assert "sorry" in reply.text and "6, 9 and 12" in reply.text and f"Would {offer} be okay?" in reply.text
+    assert reply.mood == "sad" and len(reply.options) == 3
+    assert talk(c, "yes please").mood is None and order(c) == f"1 nuggets {offer}"
+
+
+def test_the_offer_can_be_turned_down(counter):
+    for answer, wanted in (("no, twelve", "12"), ("twelve please", "12"), ("nine is even better", "9")):
+        c = counter("en-US")
+        talk(c, "some chicken", "Nuggets. Eight of them, please.", answer)
+        assert order(c) == f"1 nuggets {wanted}"
+    c = counter()
+    assert "Må det være 9?" in talk(c, "nuggets", "otte").text
+    assert "Hvor mange nuggets" in talk(c, "nej").text
+    talk(c, "seks")
+    assert order(c) == "1 nuggets 6"
+
+
+def test_two_nuggets_are_two_boxes(counter):
+    c = counter("en-US")
+    talk(c, "two nuggets", "nine")
+    assert order(c) == "2 nuggets 9"
+
+
 def test_not_on_the_menu(counter):
     c = counter()
     reply = talk(c, "en pizza og en kaffe")
-    assert reply.text.startswith("Pizza har vi desværre ikke") and order(c) == "1 coffee"
+    assert reply.text.startswith("Pizza har vi desværre ikke") and reply.mood == "sad" and order(c) == "1 coffee"
 
 
 def test_allergy_is_never_guessed(counter):

@@ -260,10 +260,15 @@ class Understanding:
         if len(line["ids"]) != 1:
             return False
         choice = self.shop.items[line["ids"][0]].get("counted_by")
-        if choice and str(num) in self.shop.choices(line["ids"][0])[choice]:
+        if not choice:
+            return False
+        if str(num) in self.shop.choices(line["ids"][0])[choice]:
             line["opts"][choice] = str(num)
             return True
-        return False
+        offer = self.shop.nearest(line["ids"][0], num)
+        if offer:                                  # eight, where there are boxes of six and nine
+            line["offer"] = {"choice": choice, "asked": num, "offer": offer}
+        return bool(offer)
 
     def _part_of(self, line, ids):
         """"A meal with cola": the cola is the meal's drink."""

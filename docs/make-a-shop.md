@@ -42,7 +42,7 @@ A mistake in the files is told when the shop opens, with the name of what is mis
 | `pictures` | Another picture for an option: `{"strawberry": "shake-strawberry"}` |
 | `includes` | Items that are always part of it, such as the fries in a meal |
 | `absorbs` | The choice that is filled by the word before: "cheeseburger" in "cheeseburger meal" |
-| `counted_by` | The choice a number means: "nine nuggets" is one box of nine |
+| `counted_by` | The choice a number means: "nine nuggets" is one box of nine. For a number there is no box for, the nearest is suggested |
 
 `scale` draws an option smaller, so a small cola looks small.
 

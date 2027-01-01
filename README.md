@@ -33,6 +33,7 @@ And when you are there:
 ## How it works
 
 - **It asks when it doesn't know.** A missing size, or a word that can mean two things. The screen shows pictures to choose from, and they can be tapped.
+- **It says no nicely.** Ask for eight nuggets, and it is sorry: there are 6, 9 and 12. Then it suggests the nearest.
 - **It reads the order back** whenever you ask, and always before it is done.
 - **Nothing needs the screen.** The conversation is text in and text out ([counter.py](https://github.com/andlo/ovos-skill-shopkeeper/blob/main/counter.py)), so the same shopkeeper could answer a chat or a phone. That connection is not part of this skill.
 - **Every customer has an order of their own**, kept by session.

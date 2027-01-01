@@ -133,6 +133,8 @@ class ShopkeeperSkill(ConversationalSkill):
     def answer(self, counter, reply, message):
         """Show and say a reply. The picture goes first, so it is there when the voice begins."""
         self.show(counter, reply)
+        if reply.mood:                       # before the words, or the talking hides it
+            self.bus.emit(message.forward("ovos.face.expression", {"steps": [{"name": reply.mood, "seconds": 3}]}))
         if reply.over:
             self.customers.pop(self._session(message), None)
             self.deactivate()

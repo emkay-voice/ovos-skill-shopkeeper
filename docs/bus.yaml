@@ -4,6 +4,9 @@ emits:
   ovos.phal.sensor.get:
     when: 'the skill starts: does the screen stand or lie?'
     data: '{sensor_ids: [screen_orientation]}'
+  ovos.face.expression:
+    when: 'something asked for is not to be had: the face is sad for a moment'
+    data: '{steps: [{name, seconds}]}'
 listens:
   gui.interaction:
     does: 'a tap on one of the pictures to choose from (SYSTEM_select)'
